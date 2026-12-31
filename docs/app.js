@@ -378,7 +378,7 @@ async function scan(file, demo = false) {
     photo = canvas.toDataURL('image/jpeg', 0.84);
     $('#canvas').innerHTML = `<img class="photo" src="${photo}" alt="Hand being scanned">`;
     const im = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
-    reader = new Worker('reader.js?v=5');
+    reader = new Worker('reader.js?v=6');
     reader.onerror = (e) => {
       if (token === turn)
         failed('The reader couldn’t start. Reload the app or enter the cards manually.');

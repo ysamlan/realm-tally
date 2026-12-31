@@ -11,8 +11,7 @@ for (const file of ['deck', 'hand', 'scores', 'sample'])
 const { scan } = require('./docs/reader.js');
 const { groupCards } = require('./docs/groups.js');
 
-async function check() {
-  const image = example(true, createCanvas(1, 1));
+async function checkTable(image) {
   const pixels = image.getContext('2d').getImageData(0, 0, image.width, image.height);
   const { result, w, h } = await scan(pixels, () => {});
   const groups = groupCards(result, w, h);
@@ -28,6 +27,32 @@ async function check() {
     groups.map((g) => bestHand(g).total),
     [260, 380],
   );
+  return result;
+}
+async function check() {
+  const table = example(true, createCanvas(1, 1));
+  await checkTable(table);
+
+  // A distant two-row hand and a closer player facing the other way.
+  // The small titles need a second look. Pins must map back to the table.
+  const wide = createCanvas(2600, 1450);
+  const ctx = wide.getContext('2d');
+  ctx.fillStyle = '#352524';
+  ctx.fillRect(0, 0, wide.width, wide.height);
+  ctx.drawImage(example(false, createCanvas(1, 1)), 360, 430, 550, 376);
+  ctx.translate(2420, 1330);
+  ctx.rotate(Math.PI);
+  ctx.drawImage(table, 0, 610, 2600, 540, 0, 0, 1750, 364);
+  const hits = await checkTable(wide);
+  for (const hit of hits) {
+    const x = hit.x * wide.width;
+    const y = hit.y * wide.height;
+    if (hit.facing === 0) assert.ok(x >= 360 && x <= 910 && y >= 430 && y <= 806);
+    else {
+      assert.equal(hit.facing, 2);
+      assert.ok(x >= 670 && x <= 2420 && y >= 966 && y <= 1330);
+    }
+  }
 }
 check().catch((e) => {
   console.error(e);

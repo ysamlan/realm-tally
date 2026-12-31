@@ -21,7 +21,7 @@ Take one photo of the table and see everyone's Fantasy Realms score. Realm Tally
 
 ## How recognition works
 
-- [reader.js](docs/reader.js) runs PaddleOCR detection and English text recognition with ONNX Runtime Web in a worker. It checks quarter turns as needed, straightens individual text lines and matches the readings against the deck using normalized edit distance.
+- [reader.js](docs/reader.js) runs PaddleOCR detection and English text recognition with ONNX Runtime Web in a worker. It checks quarter turns as needed, straightens individual text lines and matches the readings against the deck using normalized edit distance. When a few small titles face the same direction, the reader takes a closer look at that part of the original image to recover nearby cards.
 - A second pass looks for short numeric regions beside the title on the original layout or above and to its left on Deluxe. Nearby cards with matching titles and strengths help locate narrow digits the detector missed. A matching strength can break a close tie or rescue a partial title. A conflicting number flags a clear title for review. A number alone cannot identify a card because several cards share the same strength. Scoring always uses the selected card's deck value.
 - [groups.js](docs/groups.js) compares possible ways to split the title positions. It favors straight rows, short gaps within groups, consistent orientation and plausible hand sizes. It considers an eighth card with Necromancer. The grouping algorithm never uses a player's score. Up to eight same-facing detections default to one hand to avoid splitting a single hand arranged in two rows.
 - [scores.js](docs/scores.js) evaluates legal choices for the selected cards, including optional effects. Each player's score is computed independently. The UI marks partial hands and asks you to review extra cards.
@@ -56,7 +56,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-The suite also checks title and strength matching and scans a synthetic table, verifying both hands’ card IDs and scores (260 and 380). To compare recognition and scores across all four orientations, use a private, upright photo of one hand outside the checkout.
+The suite also checks title and strength matching and scans two synthetic layouts, verifying both hands’ card IDs and scores (260 and 380). To compare recognition and scores across all four orientations, use a private, upright photo of one hand outside the checkout.
 
 ```sh
 node check-rotation.cjs /path/to/hand.jpg
