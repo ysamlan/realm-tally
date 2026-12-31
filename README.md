@@ -48,16 +48,18 @@ node check.cjs
 node check-groups.cjs
 ```
 
-For number matching, end-to-end sample OCR and rotation checks, install two test-only dependencies. Use an upright photo of one hand for the last command.
+To run the full automated suite locally, use Node.js 24 and install the locked test dependencies.
 
 ```sh
-npm install --no-save --package-lock=false onnxruntime-web@1.20.1 @napi-rs/canvas@1.2.1
-node check-strength.cjs
-node check-table.cjs
-node check-rotation.cjs /path/to/hand.jpg
+npm ci --ignore-scripts
+npm test
 ```
 
-The rotation check compares recognized cards and scores across all four orientations. The sample check also verifies the expected card IDs and scores. The repository includes no personal photos or scans of the game's artwork.
+The suite also checks title and strength matching and scans a synthetic table, verifying both hands’ card IDs and scores (260 and 380). To compare recognition and scores across all four orientations, use a private, upright photo of one hand outside the checkout.
+
+```sh
+node check-rotation.cjs /path/to/hand.jpg
+```
 
 ## Credits and licensing
 
