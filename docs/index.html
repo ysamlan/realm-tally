@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Realm Tally · Fantasy Realms Hand Scorer</title>
+    <meta name="theme-color" content="#0b162a" />
+    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="preload" href="dusk.webp" as="image" />
+    <link rel="icon" href="crown.svg" />
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-go="home" aria-label="Realm Tally home">
+        <img src="crown.svg" alt="" />Realm Tally
+      </button>
+      <nav>
+        <button data-go="history"><i data-icon="clock"></i>History</button><span></span
+        ><button data-go="help" aria-label="How to use">
+          <i data-icon="help"></i><b>How to use</b>
+        </button>
+      </nav>
+    </header>
+    <main id="main"></main>
+    <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+    <input id="library" type="file" accept="image/*" hidden />
+    <input id="camera" type="file" accept="image/*" capture="environment" hidden />
+    <div id="notification" role="status"></div>
+    <script src="deck.js"></script>
+    <script src="hand.js"></script>
+    <script src="scores.js"></script>
+    <script src="groups.js"></script>
+    <script src="sample.js"></script>
+    <script src="app.js?v=5"></script>
+    <script src="table.js"></script>
+  </body>
+</html>

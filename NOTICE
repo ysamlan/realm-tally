@@ -1,0 +1,18 @@
+Realm Tally
+Copyright 2026 Realm Tally contributors
+Original software is provided under the Apache License, Version 2.0 (ocr-license.txt).
+
+Realm Tally is an unofficial scoring aid for Fantasy Realms by Bruce Glassco,
+published by WizKids. No affiliation or endorsement is implied. Game names
+and trademarks belong to their respective owners.
+
+The scoring data and hand evaluator in deck.js and hand.js are adapted from
+https://github.com/fantasy-realms/fantasy-realms.github.io
+Copyright (c) 2026 fantasy-realms. See scoring-license.txt (MIT).
+
+ONNX Runtime Web 1.20.1 by Microsoft is distributed under MIT.
+See runtime-license.txt and runtime-notices.txt for included notices.
+The PaddleOCR ONNX models and English dictionary are from
+https://huggingface.co/monkt/paddleocr-onnx (Apache 2.0, see ocr-license.txt).
+Cinzel, Crimson Pro and DM Sans use the SIL Open Font License 1.1.
+See cinzel-license.txt, crimson-pro-license.txt and dm-sans-license.txt.
