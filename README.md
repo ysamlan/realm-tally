@@ -2,17 +2,18 @@
 
 Take one photo of the table and see everyone's Fantasy Realms score. Realm Tally sorts the cards into hands, finds high-scoring combinations, and shows which bonuses, penalties and blanked cards made the difference.
 
-[Open Realm Tally](https://realm-tally-fr7.cubicanvil128.chatgpt.site/) · Free to use in your browser. Your photos stay on your device.
+[Open Realm Tally](https://ysamlan.github.io/realm-tally/) · Free to use in your browser. Your photos stay on your device.
 
 ![A sample table with two numbered rows of cards and separate player scores](screenshots/table.jpg)
 
 ## Photograph a table
 
 1. Give each player a row or a separate group of cards. Leave a gap between hands and keep the discard pile out of frame. Include the extra card taken with Necromancer.
-2. Keep titles and printed strength numbers visible. Players can face different sides of the table. Hold the phone parallel to the cards and avoid reflections.
-3. Choose **Take photo** or **Upload photo**. You can also drop or paste an image on the home screen.
+2. Fill the frame with the cards. Players can face different sides of the table. Hold the phone parallel to the cards and check for glare across titles and printed strengths.
+3. Choose **Take photo** or **Upload photo**. You can also drop or paste an image on the home screen. If your browser can't open an HEIC photo, export it as JPEG or PNG on your device.
 4. Review the numbered groups. Tap a marker or card name to move a card, create another player or leave a card unassigned. **Split hands** is available if the scanner finds a single hand with at least two titles.
-5. Use **Edit cards** for missing or incorrect names. Tap a player to rename them. Expand **Score breakdown** to check bonuses, penalties, blanked cards and special abilities. You can change the automatic choices.
+5. Check each player's card count. Use **Edit cards** for missing or incorrect names. If a wide photo misses several titles, try a closer photo of each hand.
+6. Tap a player to rename them. Expand **Score breakdown** to check bonuses, penalties, blanked cards and special abilities. You can change the automatic choices.
 
 ![Home screen with camera, file upload, manual entry and two practice examples](screenshots/home.jpg)
 
