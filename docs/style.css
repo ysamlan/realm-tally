@@ -146,8 +146,20 @@ nav {
   gap: 24px;
   font-size: 0.95rem;
 }
-nav button {
+nav button,
+nav a {
   padding: 10px 0;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  color: var(--gold);
 }
 nav span {
   height: 21px;
@@ -737,7 +749,8 @@ details p {
     gap: 14px;
     font-size: 0.9rem;
   }
-  nav b {
+  nav b,
+  nav a svg {
     display: none;
   }
   main {
@@ -814,6 +827,21 @@ details p {
   }
   .scoreline .icon {
     max-width: 30px;
+  }
+}
+@media (max-width: 410px) {
+  header {
+    padding-inline: 12px;
+  }
+  .brand {
+    font-size: min(1.07rem, 4.6vw);
+  }
+  nav {
+    gap: 12px;
+  }
+  nav span,
+  nav button[data-go="history"] i {
+    display: none;
   }
 }
 @media (max-height: 760px) {
