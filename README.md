@@ -1,10 +1,10 @@
 # Realm Tally
 
-[Open Realm Tally](https://realm-tally-fr7.cubicanvil128.chatgpt.site/) and choose **Sample table** to try the scanner without a deck. The example runs two hands through the same OCR and scoring code as a photo. The results should be **260** and **380**.
+Take one photo of the table and see everyone's Fantasy Realms score. Realm Tally sorts the cards into hands, finds high-scoring combinations, and shows which bonuses, penalties and blanked cards made the difference.
 
-Realm Tally is an unofficial photo scorer for [Fantasy Realms](https://wizkids.com/fantasy-realms/) by Bruce Glassco, published by WizKids. It works in a browser, with no account, API key or scoring server.
+[Open Realm Tally](https://realm-tally-fr7.cubicanvil128.chatgpt.site/) · Free to use in your browser. Your photos stay on your device.
 
-![A sample table with two numbered rows of cards and separate scores of 260 and 380](screenshots/table.jpg)
+![A sample table with two numbered rows of cards and separate player scores](screenshots/table.jpg)
 
 ## Photograph a table
 
@@ -37,7 +37,7 @@ python3 -m http.server 8080 --directory docs
 
 Open [localhost:8080](http://localhost:8080/). Workers and model downloads need an HTTP origin. No bundler, npm install or external CDN is required to use the app.
 
-For [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), open **Settings → Pages → Deploy from a branch**. Select **main** and **/docs**, then **Save**. The directory contains the complete site and a .nojekyll file. It also works as a static output directory on other hosts. The screenshots and tests stay outside the published folder.
+The complete static app lives in `docs/`. See [the release handoff](HANDOFF.md) for GitHub Pages and Actions setup.
 
 ## Tests
 
@@ -61,4 +61,4 @@ The rotation check compares recognized cards and scores across all four orientat
 
 ## Credits and licensing
 
-Original Realm Tally software is released under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party licenses](THIRD_PARTY.md) for the scoring engine, models, runtime and fonts. The screenshots show the app's own sample illustrations. Fantasy Realms and its trademarks belong to their respective owners. This companion is independent of the designer and publisher.
+Original Realm Tally software is released under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party licenses](THIRD_PARTY.md) for the scoring engine, models, runtime and fonts. The screenshots show the app's own sample illustrations. [Fantasy Realms](https://wizkids.com/fantasy-realms/) was designed by Bruce Glassco and published by WizKids. Fantasy Realms and its trademarks belong to their respective owners. This companion is independent of the designer and publisher.
