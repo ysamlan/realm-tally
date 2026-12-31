@@ -2,17 +2,18 @@
 
 Take one photo of the table and see everyone's Fantasy Realms score. Realm Tally sorts the cards into hands, finds high-scoring combinations, and shows which bonuses, penalties and blanked cards made the difference.
 
-[Open Realm Tally](https://realm-tally-fr7.cubicanvil128.chatgpt.site/) · Free to use in your browser. Your photos stay on your device.
+[Open Realm Tally](https://ysamlan.github.io/realm-tally/) · Free to use in your browser. Your photos stay on your device.
 
 ![A sample table with two numbered rows of cards and separate player scores](screenshots/table.jpg)
 
 ## Photograph a table
 
 1. Give each player a row or a separate group of cards. Leave a gap between hands and keep the discard pile out of frame. Include the extra card taken with Necromancer.
-2. Keep titles and printed strength numbers visible. Players can face different sides of the table. Hold the phone parallel to the cards and avoid reflections.
-3. Choose **Take photo** or **Upload photo**. You can also drop or paste an image on the home screen.
+2. Fill the frame with the cards. Players can face different sides of the table. Hold the phone parallel to the cards and check for glare across titles and printed strengths.
+3. Choose **Take photo** or **Upload photo**. You can also drop or paste an image on the home screen. If your browser can't open an HEIC photo, export it as JPEG or PNG on your device.
 4. Review the numbered groups. Tap a marker or card name to move a card, create another player or leave a card unassigned. **Split hands** is available if the scanner finds a single hand with at least two titles.
-5. Use **Edit cards** for missing or incorrect names. Tap a player to rename them. Expand **Score breakdown** to check bonuses, penalties, blanked cards and special abilities. You can change the automatic choices.
+5. Check each player's card count. Use **Edit cards** for missing or incorrect names. If a wide photo misses several titles, try a closer photo of each hand.
+6. Tap a player to rename them. Expand **Score breakdown** to check bonuses, penalties, blanked cards and special abilities. You can change the automatic choices.
 
 ![Home screen with camera, file upload, manual entry and two practice examples](screenshots/home.jpg)
 
@@ -20,7 +21,7 @@ Take one photo of the table and see everyone's Fantasy Realms score. Realm Tally
 
 ## How recognition works
 
-- [reader.js](docs/reader.js) runs PaddleOCR detection and English text recognition with ONNX Runtime Web in a worker. It checks quarter turns as needed, straightens individual text lines and matches the readings against the deck using normalized edit distance.
+- [reader.js](docs/reader.js) runs PaddleOCR detection and English text recognition with ONNX Runtime Web in a worker. It checks quarter turns as needed, straightens individual text lines and matches the readings against the deck using normalized edit distance. When a few small titles face the same direction, the reader takes a closer look at that part of the original image to recover nearby cards.
 - A second pass looks for short numeric regions beside the title on the original layout or above and to its left on Deluxe. Nearby cards with matching titles and strengths help locate narrow digits the detector missed. A matching strength can break a close tie or rescue a partial title. A conflicting number flags a clear title for review. A number alone cannot identify a card because several cards share the same strength. Scoring always uses the selected card's deck value.
 - [groups.js](docs/groups.js) compares possible ways to split the title positions. It favors straight rows, short gaps within groups, consistent orientation and plausible hand sizes. It considers an eighth card with Necromancer. The grouping algorithm never uses a player's score. Up to eight same-facing detections default to one hand to avoid splitting a single hand arranged in two rows.
 - [scores.js](docs/scores.js) evaluates legal choices for the selected cards, including optional effects. Each player's score is computed independently. The UI marks partial hands and asks you to review extra cards.
@@ -55,7 +56,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-The suite also checks title and strength matching and scans a synthetic table, verifying both hands’ card IDs and scores (260 and 380). To compare recognition and scores across all four orientations, use a private, upright photo of one hand outside the checkout.
+The suite also checks title and strength matching and scans two synthetic layouts, verifying both hands’ card IDs and scores (260 and 380). To compare recognition and scores across all four orientations, use a private, upright photo of one hand outside the checkout.
 
 ```sh
 node check-rotation.cjs /path/to/hand.jpg

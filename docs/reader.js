@@ -342,6 +342,45 @@ function project(hit, from, to, w, h) {
   return { ...hit, x, y, facing, height: (hit.height * (from % 2 ? w : h)) / (to % 2 ? w : h) };
 }
 const reliable = (b) => b.sim >= 0.86 && b.confidence >= 0.78;
+const detectorLimit = 1240;
+
+// On a wide table, downsampling can shrink a title to just a few pixels.
+// Retry one neighborhood per incomplete direction, keeping the same detector
+// memory limit. Only the first pass decides which directions are present.
+async function readSmallTitles(frame, strong) {
+  const { width, height, data } = frame;
+  const longest = Math.max(width, height);
+  if (strong.length < 2 || strong.length >= 7 || longest <= detectorLimit) return [];
+  const sizes = strong.map((b) => b.height * height).sort((a, b) => a - b);
+  const size = sizes[Math.floor(sizes.length / 2)];
+  if ((size * detectorLimit) / longest > 8) return [];
+
+  // Leave room for a neighboring card beyond the outermost recognized titles.
+  const pad = 26 * size;
+  const xs = strong.map((b) => b.x * width);
+  const ys = strong.map((b) => b.y * height);
+  const x = Math.max(0, Math.floor(Math.min(...xs) - pad));
+  const y = Math.max(0, Math.floor(Math.min(...ys) - pad));
+  const w = Math.min(width, Math.ceil(Math.max(...xs) + pad)) - x;
+  const h = Math.min(height, Math.ceil(Math.max(...ys) + pad)) - y;
+  if (Math.max(w, h) > Math.min(1440, longest * 0.75)) return [];
+
+  const pixels = new Uint8ClampedArray(4 * w * h);
+  for (let j = 0; j < h; j++) {
+    const start = 4 * ((y + j) * width + x);
+    pixels.set(data.subarray(start, start + 4 * w), 4 * j * w);
+  }
+  const hits = await scanFrame({ data: pixels, width: w, height: h }, () => {});
+  return hits
+    .filter((b) => b.red && reliable(b))
+    .map((b) => ({
+      ...b,
+      x: (x + b.x * w) / width,
+      y: (y + b.y * h) / height,
+      height: (b.height * h) / height,
+    }));
+}
+
 function fillsFrame(items) {
   // The first and last title must bracket the middle of the image on
   // both axes. Narrow strips or clusters confined to one edge need more views.
@@ -371,6 +410,8 @@ async function scan(img, report) {
     );
     const strong = hits.filter(reliable);
     const quality = hits.reduce((sum, b) => sum + b.score * b.score, 0) + strong.length;
+    // Merge in the original coordinate system before the usual deduplication.
+    hits.push(...(await readSmallTitles(frame, strong)));
     const view = { hits, turns, quality, strong: strong.length };
     views.push(view);
     if (!top || quality > top.quality) top = view;
@@ -403,7 +444,7 @@ async function scan(img, report) {
 }
 async function scanFrame(img, progress) {
   const { width: w, height: h, data: p } = img,
-    scale = Math.min(1.6, 1240 / Math.max(w, h));
+    scale = Math.min(1.6, detectorLimit / Math.max(w, h));
   const W = Math.ceil((w * scale) / 32) * 32,
     H = Math.ceil((h * scale) / 32) * 32,
     N = W * H;
