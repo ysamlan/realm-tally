@@ -4,7 +4,9 @@ Take one photo of the table and see everyone's Fantasy Realms score. Realm Tally
 
 [Open Realm Tally](https://ysamlan.github.io/realm-tally/) · Free to use in your browser. Your photos stay on your device.
 
-![A sample table with two numbered rows of cards and separate player scores](screenshots/table.jpg)
+![A photo of 14 Fantasy Realms cards on a countertop. Gold markers identify Player 1’s hand worth 136 points, and teal markers identify Player 2’s hand worth 221 points.](screenshots/real-table.png)
+
+*Realm Tally recognized all 14 cards in this photo and scored both hands without manual edits.*
 
 ## Photograph a table
 
@@ -64,4 +66,4 @@ node check-rotation.cjs /path/to/hand.jpg
 
 ## Credits and licensing
 
-Original Realm Tally software is released under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party licenses](THIRD_PARTY.md) for the scoring engine, models, runtime and fonts. The screenshots show the app's own sample illustrations. [Fantasy Realms](https://wizkids.com/fantasy-realms/) was designed by Bruce Glassco and published by WizKids. Fantasy Realms and its trademarks belong to their respective owners. This companion is independent of the designer and publisher.
+Original Realm Tally software is released under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) and [third-party licenses](THIRD_PARTY.md) for the scoring engine, models, runtime and fonts. The photo and the card artwork it shows are outside the software license. [Fantasy Realms](https://wizkids.com/fantasy-realms/) was designed by Bruce Glassco and published by WizKids. Fantasy Realms and its trademarks belong to their respective owners. This companion is independent of the designer and publisher.
