@@ -1,0 +1,11 @@
+{
+  "name": "realm-tally",
+  "private": true,
+  "scripts": {
+    "test": "node check.cjs && node check-groups.cjs && node check-strength.cjs && node check-table.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "onnxruntime-web": "1.20.1"
+  }
+}

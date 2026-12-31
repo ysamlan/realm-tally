@@ -422,6 +422,11 @@ async function scan(file, demo = false) {
 }
 function failed(text) {
   stop();
+  // Starting manual entry after a failed demo should create a real hand.
+  if (sample) {
+    sample = false;
+    photo = '';
+  }
   main.innerHTML = `<section class="panel"><h2>Try another scan</h2><p>${text}</p>${photo ? `<img class="photo" style="margin:20px auto" src="${photo}" alt="Unrecognized hand">` : ''}<div class="pair" style="margin-top:20px">${btn('take', 'Take photo', 'camera', 'btn primary')}${btn('upload', 'Upload photo', 'upload')}</div>${btn('manual', 'Enter cards manually', 'cards', 'manual')}</section>`;
 }
 function recalc() {

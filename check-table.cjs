@@ -2,7 +2,10 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const { createCanvas } = require('@napi-rs/canvas');
+// Use the bundled serif for the sample's Georgia text on every test runner.
+process.env.DISABLE_SYSTEM_FONTS_LOAD = '1';
+const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
+assert.ok(GlobalFonts.registerFromPath(__dirname + '/docs/crimson-pro-latin-500-normal.woff2', 'Georgia'));
 for (const file of ['deck', 'hand', 'scores', 'sample'])
   vm.runInThisContext(fs.readFileSync(__dirname + '/docs/' + file + '.js', 'utf8'));
 const { scan } = require('./docs/reader.js');
